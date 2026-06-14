@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "HLMC .dev.toml",
+  "description": "Machine-local build and watch settings for an HLMC pack. Keep in sync with devConfigSchema in packages/compiler/src/dev-config.ts.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Settings for one-shot builds.",
+      "properties": {
+        "output": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Directory builds write their artifacts to (default \"build\")."
+        },
+        "remove": {
+          "type": "boolean",
+          "description": "Wipe the output directory before each build (default true)."
+        },
+        "watch": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Settings for build-on-save (watch) mode.",
+          "properties": {
+            "output": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The world's datapacks folder to sync the bare datapack into."
+            },
+            "remove": {
+              "type": "boolean",
+              "description": "Wipe the watch output before each sync (default false: overlay, never delete sibling datapacks)."
+            }
+          }
+        }
+      }
+    }
+  }
+}

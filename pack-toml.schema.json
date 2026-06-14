@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "HLMC pack.toml",
+  "description": "Project manifest for an HLMC pack. Keep in sync with packManifestSchema in packages/compiler/src/manifest.ts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "version", "min"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Pack name; used in artifact filenames and as the default mod id."
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Project version, embedded in artifact filenames (e.g. \"1.2.3\")."
+    },
+    "min": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Oldest supported Minecraft version, e.g. \"1.21\"."
+    },
+    "max": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Newest supported Minecraft version; defaults to min for a single-version pack."
+    },
+    "description": {
+      "type": "string",
+      "description": "Human description, surfaced in pack.mcmeta and the mod jar metadata."
+    },
+    "authors": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Author names for the mod jar metadata."
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX license id for the mod jar metadata."
+    },
+    "compiler": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Compiler settings.",
+      "properties": {
+        "transparent-commands-template": {
+          "type": "string",
+          "description": "Override the transparent-commands template instead of auto-deriving it from [min, max]."
+        }
+      }
+    }
+  }
+}
