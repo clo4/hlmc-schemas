@@ -1,39 +1,35 @@
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
-  "title": "HLMC .dev.toml",
-  "description": "Machine-local build and watch settings for an HLMC pack. Keep in sync with devConfigSchema in packages/compiler/src/dev-config.ts.",
+  "title": "Lodestone .dev.toml",
+  "description": "Machine-local build and pack output settings for a Lodestone pack. Keep in sync with devConfigSchema in packages/compiler/src/dev-config.ts.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
     "build": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Settings for one-shot builds.",
+      "description": "Where `lode build` compiles the datapack in place.",
       "properties": {
         "output": {
           "type": "string",
           "minLength": 1,
-          "description": "Directory builds write their artifacts to (default \"build\")."
+          "description": "Directory the datapack is compiled into (default: \".\", the project root — the project itself is a loadable datapack)."
+        }
+      }
+    },
+    "pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Where `lode pack` writes the distributable archives.",
+      "properties": {
+        "output": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Directory for the .zip/.jar artifacts and sourcemaps/ (default: \"pack\")."
         },
         "remove": {
           "type": "boolean",
-          "description": "Wipe the output directory before each build (default true)."
-        },
-        "watch": {
-          "type": "object",
-          "additionalProperties": false,
-          "description": "Settings for build-on-save (watch) mode.",
-          "properties": {
-            "output": {
-              "type": "string",
-              "minLength": 1,
-              "description": "The world's datapacks folder to sync the bare datapack into."
-            },
-            "remove": {
-              "type": "boolean",
-              "description": "Wipe the watch output before each sync (default false: overlay, never delete sibling datapacks)."
-            }
-          }
+          "description": "Wipe the pack output directory before writing (default: true)."
         }
       }
     }

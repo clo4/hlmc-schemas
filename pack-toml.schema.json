@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
-  "title": "HLMC pack.toml",
-  "description": "Project manifest for an HLMC pack. Keep in sync with packManifestSchema in packages/compiler/src/manifest.ts.",
+  "title": "Lodestone pack.toml",
+  "description": "Project manifest for a Lodestone pack. Keep in sync with packManifestSchema in packages/compiler/src/manifest.ts.",
   "type": "object",
   "additionalProperties": false,
   "required": ["name", "version", "min"],
@@ -47,6 +47,50 @@
         "transparent-commands-template": {
           "type": "string",
           "description": "Override the transparent-commands template instead of auto-deriving it from [min, max]."
+        },
+        "observing-commands-template": {
+          "type": "string",
+          "description": "Override the observing-commands template instead of auto-deriving it from [min, max]."
+        }
+      }
+    },
+    "test": {
+      "description": "lode test suites: a single [test] table with a command, or one [test.<name>] table per suite. The pack's GameTests (data/<ns>/test_instance) are discovered and run automatically — they are not declared here, and the suite name 'gametest' is reserved for that phase.",
+      "oneOf": [
+        { "$ref": "#/definitions/testSuite" },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "not": { "required": ["gametest"] },
+          "patternProperties": {
+            "^[A-Za-z0-9._-]+$": { "$ref": "#/definitions/testSuite" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "definitions": {
+    "testSuite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command"],
+      "properties": {
+        "command": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "minItems": 1,
+          "description": "The test command: an argv array, spawned without a shell, cwd = project root."
+        },
+        "timeout": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Seconds before the suite is killed (default 120)."
+        },
+        "versions": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Default --versions selection: \"min\" (default), \"max\", \"all\", or a version id in [min, max]."
         }
       }
     }
